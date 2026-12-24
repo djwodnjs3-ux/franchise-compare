@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프랜차이즈 창업비용 비교 계산기 (무료) - 정보공개서 밖 실제 총액·1년 부담·회수 기간</title>
+<meta name="description" content="프랜차이즈 브랜드 2~3곳의 가맹비·교육비·인테리어비·로열티·광고분담금에 정보공개서에 없는 점포 보증금·권리금·초기 운영자금까지 넣어 개점 총액, 월 고정비, 1년 총부담, 투자금 회수 개월 수를 나란히 비교하는 무료 계산기입니다.">
+<link rel="canonical" href="https://djwodnjs3-ux.github.io/franchise-compare/">
+<meta property="og:title" content="프랜차이즈 창업비용 비교 계산기 - 정보공개서 금액이 전부가 아닙니다">
+<meta property="og:description" content="브랜드 2~3곳을 같은 기준으로 놓고 개점 총액·1년 총부담·회수 기간을 비교하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djwodnjs3-ux.github.io/franchise-compare/">
+<style>
+  :root{--ink:#1d2330;--muted:#5b6475;--line:#e3e6ec;--bg:#f7f8fa;--accent:#2f5bd4;--good:#1f8a5b;--bad:#b3261e;--warn:#b26a00}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;word-break:keep-all}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  header{padding:30px 0 6px}
+  h1{font-size:28px;line-height:1.3;margin:0 0 8px}
+  h2{font-size:21px;margin:34px 0 10px}
+  .lead{color:var(--muted);font-size:17px;margin:0}
+  .unit{font-size:14px;color:var(--muted);margin:16px 0 0}
+  .toggle{font-size:14px;margin-left:10px;white-space:nowrap}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  thead th{background:var(--bg);font-size:14px}
+  tr.group th{background:#eef2fb;font-size:14px;color:var(--accent)}
+  td.lbl{min-width:190px}
+  td.lbl small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+  .badge.in{background:#e8efff;color:var(--accent)}
+  .badge.out{background:#fff1e6;color:var(--warn)}
+  input{font:inherit;font-size:15px;border:1px solid #cfd4dd;border-radius:7px;padding:7px 8px;background:#fff;width:100%;text-align:right;min-width:90px}
+  input.name{text-align:left;font-weight:700}
+  input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,91,212,.15)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .card.best{border:2px solid var(--good)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .card .row:last-child{border-bottom:0}
+  .card .row b{white-space:nowrap}
+  .card .big{font-size:22px;font-weight:800;margin:6px 0 2px}
+  .neg{color:var(--bad)}
+  .pos{color:var(--good)}
+  .note{font-size:13px;color:var(--muted)}
+  .callout{background:#fff8e1;border:1px solid #f0e2b0;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+  .cta{border:2px solid var(--accent);border-radius:12px;padding:20px;margin-top:32px;background:#f3f6fe}
+  .cta h2{margin-top:0}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 10px;border-radius:10px}
+  .btn.p{background:var(--accent);color:#fff}
+  .btn.s{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn small{display:block;font-weight:400;font-size:13px;opacity:.9}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 0}
+  .faq summary{cursor:pointer;font-weight:600}
+  footer{color:var(--muted);font-size:13px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:36px}
+  @media (max-width:760px){
+    h1{font-size:23px}
+    .cards,.cards.two,.btns{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>프랜차이즈 창업비용 비교 계산기</h1>
+  <p class="lead">정보공개서의 창업비용에는 점포 보증금, 권리금, 오픈 초기 운영자금이 들어 있지 않습니다. 브랜드 2~3곳을 같은 기준으로 놓고 실제로 필요한 개점 총액, 매달 나가는 돈, 1년 동안의 총부담, 투자금 회수 기간을 비교해 보세요.</p>
+</header>
+
+<p class="unit">모든 금액 단위: <b>만 원</b> (예: 1,100 = 1,100만 원) · 비율은 % <label class="toggle"><input type="checkbox" id="useC" style="width:auto;min-width:0"> 브랜드 C도 비교</label></p>
+
+<div class="tablewrap">
+<table aria-label="브랜드별 입력">
+  <thead><tr><th>항목</th><th><input class="name" id="name0" aria-label="브랜드 A 이름"></th><th><input class="name" id="name1" aria-label="브랜드 B 이름"></th><th class="colC"><input class="name" id="name2" aria-label="브랜드 C 이름"></th></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+</div>
+<p class="note"><span class="badge in">정보공개서</span> 정보공개서에 보통 나오는 항목 · <span class="badge out">별도</span> 정보공개서 창업비용에 보통 빠지는 항목. 기본값은 실제 브랜드가 아닌 가짜 예시입니다. 받은 정보공개서와 상담 내용으로 바꿔 넣으세요.</p>
+
+<h2>비교 결과</h2>
+<div class="cards" id="cards"></div>
+<div class="callout" id="callout"></div>
+
+<div class="cta">
+  <h2>개점 총액에서 가장 큰 덩어리는 인테리어입니다</h2>
+  <p style="margin:0">본사 지정 인테리어 견적이 적정한지, 빠진 공정이나 추가될 비용은 없는지 12년차 상업 인테리어 현장 실무자가 계약 전에 짚어 드립니다. 업체 견적을 직접 비교할 수 있는 엑셀 양식도 있습니다.</p>
+  <div class="btns">
+    <a class="btn p" id="ctaReview" href="#" target="_blank" rel="noopener">인테리어 견적서 검토 받기<small>크몽 · 계약 전 실무 검토</small></a>
+    <a class="btn s" id="ctaExcel" href="#" target="_blank" rel="noopener">견적 비교 엑셀 양식<small>크몽 · 업체별 견적 나란히 비교</small></a>
+  </div>
+</div>
+
+<h2>계산 방식</h2>
+<p class="note" style="font-size:15px;color:var(--ink)">
+· 개점 총액 = 가맹비 + 교육비 + 가맹 보증금 + 인테리어(평당 × 평수) + 설비·집기·초도물품 + 점포 임차보증금 + 권리금 + 초기 운영자금<br>
+· 월 고정비 = 월세·관리비 + 인건비 + 기타 고정비 + 로열티(정액) + 광고분담금(정액)<br>
+· 월 변동비 = 예상 월매출 × (원가율 + 로열티 % + 광고분담 % + 카드·배달 수수료율)<br>
+· 월 예상 이익 = 예상 월매출 − 월 고정비 − 월 변동비 (세금·감가상각 전, 점주 본인 인건비 미포함)<br>
+· 1년 총부담 = 개점 총액 + 12개월 고정비 + 12개월 변동비<br>
+· 회수 개월 수 = (개점 총액 − 돌려받는 보증금) ÷ 월 예상 이익. 점포 임차보증금과 가맹 보증금은 계약 종료 시 돌려받는 돈으로 보고 뺐습니다.
+</p>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+  <details><summary>정보공개서 금액과 왜 차이가 나나요?</summary><p>정보공개서의 창업비용은 본사에 내거나 본사가 지정하는 항목(가맹비, 교육비, 인테리어, 설비 등)이 중심입니다. 점포를 얻는 데 드는 임차보증금과 권리금, 오픈 후 매출이 자리 잡을 때까지 버틸 운영자금은 보통 들어 있지 않아 실제 필요한 돈은 더 커집니다.</p></details>
+  <details><summary>예상 월매출은 어떻게 넣어야 하나요?</summary><p>정보공개서의 가맹점 평균 매출은 상위 매장이 끌어올린 값일 수 있습니다. 같은 지역·비슷한 평수 가맹점 매출을 직접 확인하고, 처음에는 보수적으로 낮춰 넣어 보는 것을 권합니다.</p></details>
+  <details><summary>월 예상 이익이 마이너스로 나오면?</summary><p>입력한 조건으로는 매달 적자라는 뜻입니다. 이 경우 회수 기간은 계산되지 않습니다. 매출을 바꿔 가며 손익이 0이 되는 매출이 얼마인지 확인해 보세요.</p></details>
+  <details><summary>입력한 내용은 저장되나요?</summary><p>입력값은 이 브라우저에만 저장되고 어디에도 전송되지 않습니다.</p></details>
+</div>
+
+<footer>
+  이 계산기는 예비 창업자의 비교·계획을 돕는 참고용 도구이며, 투자·세무·법률 자문이 아닙니다. 실제 비용과 수익은 브랜드, 상권, 계약 조건에 따라 크게 달라집니다. 가맹계약 전 정보공개서를 꼼꼼히 확인하고, 필요하면 가맹거래사 등 전문가와 상담하세요.
+</footer>
+</div>
+
+<script>
+  var REVIEW_URL = "https://kmong.com/gig/939557";
+  var EXCEL_URL = "https://kmong.com/gig/932526";
+  document.getElementById("ctaReview").href = REVIEW_URL;
+  document.getElementById("ctaExcel").href = EXCEL_URL;
+
+  // [key, label, hint, badge, group]
+  var FIELDS = [
+    ["g1","개점 전에 드는 돈"],
+    ["fee","가맹비","", "in"],
+    ["edu","교육비","", "in"],
+    ["dep","가맹 보증금","계약 종료 시 반환되는 이행보증금", "in"],
+    ["area","평수","전용면적 기준", ""],
+    ["intPy","인테리어 평당 단가","만 원 / 평", "in"],
+    ["equip","설비·집기·초도물품","주방기기, 가구, 간판, 첫 재고 등", "in"],
+    ["rentDep","점포 임차보증금","건물주에게 내는 보증금", "out"],
+    ["key","권리금","", "out"],
+    ["work","초기 운영자금","매출이 자리 잡을 때까지 버틸 돈 (보통 3~6개월치 고정비)", "out"],
+    ["g2","매달 나가는 돈"],
+    ["rent","월세·관리비","", ""],
+    ["labor","인건비","직원·아르바이트 (점주 본인 제외)", ""],
+    ["etc","기타 고정비","공과금, 통신, 보험, 소모품 등", ""],
+    ["royF","로열티 (정액)","매달 정해진 금액", ""],
+    ["royP","로열티 (매출 %)","%", ""],
+    ["adF","광고분담금 (정액)","", ""],
+    ["adP","광고분담금 (매출 %)","%", ""],
+    ["g3","매출과 원가"],
+    ["sales","예상 월매출","", ""],
+    ["cogs","원가율","본사 필수물품 포함 재료비 %", ""],
+    ["feeP","카드·배달 수수료율","매출 대비 %", ""]
+  ];
+  var SAMPLE = [
+    {name:"브랜드 A (예시)", fee:1100, edu:300, dep:500, area:15, intPy:200, equip:2500, rentDep:3000, key:2000, work:1500, rent:250, labor:450, etc:80, royF:30, royP:0, adF:0, adP:2, sales:3500, cogs:38, feeP:5},
+    {name:"브랜드 B (예시)", fee:500, edu:200, dep:300, area:15, intPy:250, equip:2000, rentDep:3000, key:2000, work:1500, rent:250, labor:400, etc:80, royF:0, royP:3, adF:20, adP:0, sales:3200, cogs:42, feeP:5},
+    {name:"브랜드 C (예시)", fee:800, edu:250, dep:500, area:12, intPy:220, equip:1800, rentDep:2500, key:1500, work:1200, rent:200, labor:350, etc:70, royF:20, royP:0, adF:10, adP:0, sales:2800, cogs:40, feeP:5}
+  ];
+  var KEY = "franchise_compare_v1";
+  var data, useC;
+
+  function load(){
+    data = JSON.parse(JSON.stringify(SAMPLE)); useC = false;
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && s.data && s.data.length === 3){ data = s.data; useC = !!s.useC; }
+    } catch(e){}
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({data:data, useC:useC})); } catch(e){} }
+  function n(v){ var x = parseFloat(String(v).replace(/,/g,"")); return isNaN(x) ? 0 : x; }
+
+  function won(man){
+    // man: amount in 만 원
+    var neg = man < 0; var v = Math.round(Math.abs(man));
+    var eok = Math.floor(v / 10000), rest = v % 10000, s;
+    if (eok > 0) s = eok + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "") + " 원";
+    else s = rest.toLocaleString("ko-KR") + "만 원";
+    return (neg ? "−" : "") + s;
+  }
+
+  function build(){
+    var html = "";
+    FIELDS.forEach(function(f){
+      if (f[0].charAt(0) === "g" && f.length === 2){ html += '<tr class="group"><th colspan="4">' + f[1] + '</th></tr>'; return; }
+      var badge = f[3] === "in" ? '<span class="badge in">정보공개서</span>' : (f[3] === "out" ? '<span class="badge out">별도</span>' : "");
+      html += '<tr><td class="lbl">' + f[1] + badge + (f[2] ? '<small>' + f[2] + '</small>' : '') + '</td>';
+      for (var b = 0; b < 3; b++){
+        html += '<td' + (b === 2 ? ' class="colC"' : '') + '><input inputmode="decimal" data-b="' + b + '" data-k="' + f[0] + '" value="' + data[b][f[0]] + '" aria-label="' + f[1] + '"></td>';
+      }
+      html += '</tr>';
+    });
+    document.getElementById("tbody").innerHTML = html;
+    for (var i = 0; i < 3; i++) document.getElementById("name" + i).value = data[i].name;
+    document.getElementById("useC").checked = useC;
+    showC();
+  }
+  function showC(){
+    var cs = document.querySelectorAll(".colC");
+    for (var i = 0; i < cs.length; i++) cs[i].style.display = useC ? "" : "none";
+  }
+
+  function calc(d){
+    var interior = n(d.area) * n(d.intPy);
+    var disclosed = n(d.fee) + n(d.edu) + n(d.dep) + interior + n(d.equip);
+    var extra = n(d.rentDep) + n(d.key) + n(d.work);
+    var open = disclosed + extra;
+    var fixed = n(d.rent) + n(d.labor) + n(d.etc) + n(d.royF) + n(d.adF);
+    var sales = n(d.sales);
+    var variable = sales * (n(d.cogs) + n(d.royP) + n(d.adP) + n(d.feeP)) / 100;
+    var profit = sales - fixed - variable;
+    var hq = n(d.fee) + n(d.edu) + 12 * (n(d.royF) + n(d.adF) + sales * (n(d.royP) + n(d.adP)) / 100);
+    var refundable = n(d.rentDep) + n(d.dep);
+    var payback = profit > 0 ? (open - refundable) / profit : null;
+    return {interior:interior, disclosed:disclosed, extra:extra, open:open, fixed:fixed, variable:variable, profit:profit,
+            year:open + 12 * (fixed + variable), hq:hq, payback:payback, ratio: disclosed > 0 ? open / disclosed : null};
+  }
+
+  function render(){
+    var idx = useC ? [0,1,2] : [0,1];
+    var res = idx.map(function(i){ return calc(data[i]); });
+    var best = null;
+    idx.forEach(function(i, k){
+      var p = res[k].payback;
+      if (p !== null && (best === null || p < res[best].payback)) best = k;
+    });
+    var html = "";
+    idx.forEach(function(i, k){
+      var r = res[k];
+      html += '<div class="card' + (k === best && idx.length > 1 ? ' best' : '') + '"><h3>' + escapeHtml(data[i].name || ("브랜드 " + "ABC".charAt(i))) + (k === best && idx.length > 1 ? ' · 회수 가장 빠름' : '') + '</h3>';
+      html += '<div class="note">개점 총액</div><div class="big">' + won(r.open) + '</div>';
+      html += '<div class="row"><span>정보공개서 항목 합계</span><b>' + won(r.disclosed) + '</b></div>';
+      html += '<div class="row"><span>+ 정보공개서 밖 (보증금·권리금·운영자금)</span><b>' + won(r.extra) + '</b></div>';
+      html += '<div class="row"><span>월 고정비</span><b>' + won(r.fixed) + '</b></div>';
+      html += '<div class="row"><span>월 변동비 (원가·수수료·로열티%)</span><b>' + won(r.variable) + '</b></div>';
+      html += '<div class="row"><span>월 예상 이익</span><b class="' + (r.profit < 0 ? 'neg' : 'pos') + '">' + won(r.profit) + '</b></div>';
+      html += '<div class="row"><span>1년 총부담</span><b>' + won(r.year) + '</b></div>';
+      html += '<div class="row"><span>1년간 본사에 내는 돈</span><b>' + won(r.hq) + '</b></div>';
+      html += '<div class="row"><span>투자금 회수</span><b>' + (r.payback === null ? '<span class="neg">적자 - 회수 불가</span>' : (Math.round(r.payback * 10) / 10) + '개월') + '</b></div>';
+      html += '</div>';
+    });
+    var cards = document.getElementById("cards");
+    cards.innerHTML = html;
+    cards.className = "cards" + (idx.length === 2 ? " two" : "");
+
+    var msgs = [];
+    idx.forEach(function(i, k){
+      if (res[k].ratio) msgs.push(escapeHtml(data[i].name) + "은(는) 정보공개서 항목만 보면 " + won(res[k].disclosed) + "이지만, 실제 개점 총액은 약 " + (Math.round(res[k].ratio * 10) / 10) + "배인 " + won(res[k].open) + "입니다.");
+    });
+    if (idx.length > 1){
+      var lowOpen = 0;
+      idx.forEach(function(i, k){ if (res[k].open < res[lowOpen].open) lowOpen = k; });
+      if (best !== null && best !== lowOpen){
+        msgs.push("개점 총액은 " + escapeHtml(data[idx[lowOpen]].name) + "이(가) 가장 적지만, 투자금 회수는 " + escapeHtml(data[idx[best]].name) + "이(가) 더 빠릅니다. 초기 비용만 보고 고르지 마세요.");
+      }
+    }
+    document.getElementById("callout").innerHTML = msgs.join("<br>");
+    save();
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  document.getElementById("tbody").addEventListener("input", function(e){
+    var t = e.target, b = t.getAttribute("data-b"), k = t.getAttribute("data-k");
+    if (b === null) return;
+    data[+b][k] = t.value; render();
+  });
+  for (var i = 0; i < 3; i++){
+    (function(i){ document.getElementById("name" + i).addEventListener("input", function(e){ data[i].name = e.target.value; render(); }); })(i);
+  }
+  document.getElementById("useC").addEventListener("change", function(e){ useC = e.target.checked; showC(); render(); });
+
+  load(); build(); render();
+</script>
+</body>
+</html>
