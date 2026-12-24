@@ -57,9 +57,27 @@
   .faq details{border-bottom:1px solid var(--line);padding:11px 0}
   .faq summary{cursor:pointer;font-weight:600}
   footer{color:var(--muted);font-size:13px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:36px}
+  .searchbox{margin:18px 0 6px;border:1px solid #c9d6f8;background:#f3f6fe;border-radius:12px;padding:14px}
+  .searchbox .stitle{font-weight:700;font-size:15px;margin:0 0 4px;color:var(--accent)}
+  .searchbox .smeta{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .searchrow{display:flex;gap:8px;align-items:center}
+  .searchrow input{text-align:left;min-width:0;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font:inherit;font-size:12px;border:1px solid #c9d6f8;background:#fff;color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .sresults{margin-top:8px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto}
+  .sitem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+  .sitem .sinfo{min-width:0}
+  .sitem .sinfo b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sitem .sinfo small{color:var(--muted);display:block}
+  .sitem .sacts{display:flex;gap:4px;flex-shrink:0}
+  .sbtn{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap}
+  .sbtn:hover{background:var(--accent);color:#fff}
+  .sstatus{font-size:12px;color:var(--muted);margin-top:6px}
   @media (max-width:760px){
     h1{font-size:23px}
     .cards,.cards.two,.btns{grid-template-columns:1fr}
+    .sitem{flex-direction:column;align-items:flex-start}
   }
 </style>
 </head>
@@ -69,6 +87,24 @@
   <h1>프랜차이즈 창업비용 비교 계산기</h1>
   <p class="lead">정보공개서의 창업비용에는 점포 보증금, 권리금, 오픈 초기 운영자금이 들어 있지 않습니다. 브랜드 2~3곳을 같은 기준으로 놓고 실제로 필요한 개점 총액, 매달 나가는 돈, 1년 동안의 총부담, 투자금 회수 기간을 비교해 보세요.</p>
 </header>
+
+<section class="searchbox" aria-label="공정위 정보공개서 브랜드 검색">
+  <div class="stitle">공정거래위원회 2025 정보공개서 브랜드 검색·자동입력</div>
+  <p class="smeta" id="brandStatus">전국 프랜차이즈 데이터를 불러오는 중...</p>
+  <div class="searchrow">
+    <input type="search" id="brandSearch" placeholder="브랜드명 또는 회사명 검색 (예: 메가엠지씨, 컴포즈, 이디야, 교촌, 빽다방)" autocomplete="off">
+  </div>
+  <div class="chips" id="quickChips">
+    <button type="button" class="chip" data-q="메가엠지씨커피">메가엠지씨커피</button>
+    <button type="button" class="chip" data-q="컴포즈커피">컴포즈커피</button>
+    <button type="button" class="chip" data-q="이디야커피">이디야커피</button>
+    <button type="button" class="chip" data-q="빽다방">빽다방</button>
+    <button type="button" class="chip" data-q="비비큐(BBQ)">비비큐(BBQ)</button>
+    <button type="button" class="chip" data-q="교촌치킨">교촌치킨</button>
+  </div>
+  <div class="sresults" id="searchResults"></div>
+  <p class="sstatus" id="applyNotice">※ 자동입력 시 가맹비·교육비·가맹 보증금·기타금액(인테리어·설비·초도물품 통합액)이 채워지며, 이중 합산을 막기 위해 인테리어 평당 단가는 0으로 바뀝니다. 인테리어를 따로 나눠 계산하려면 기타금액에서 해당 금액을 빼고 입력하세요.</p>
+</section>
 
 <p class="unit">모든 금액 단위: <b>만 원</b> (예: 1,100 = 1,100만 원) · 비율은 % <label class="toggle"><input type="checkbox" id="useC" style="width:auto;min-width:0"> 브랜드 C도 비교</label></p>
 
@@ -265,6 +301,96 @@
   document.getElementById("useC").addEventListener("change", function(e){ useC = e.target.checked; showC(); render(); });
 
   load(); build(); render();
+
+  // 공정거래위원회 2025 정보공개서 브랜드 검색·자동입력 (brands.json 정적 캐시)
+  var BRANDS = [];
+  var BRAND_YR = "2025";
+  var statusEl = document.getElementById("brandStatus");
+  var searchEl = document.getElementById("brandSearch");
+  var resultsEl = document.getElementById("searchResults");
+  var noticeEl = document.getElementById("applyNotice");
+
+  fetch("./brands.json")
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      BRANDS = j.data || [];
+      BRAND_YR = j.yr || "2025";
+      statusEl.textContent = "출처: 공정거래위원회 가맹정보 브랜드별 창업 금액 현황 (" + BRAND_YR + "년 기준, " + BRANDS.length.toLocaleString("ko-KR") + "개 브랜드, 공공데이터포털)";
+    })
+    .catch(function(){
+      statusEl.textContent = "브랜드 데이터를 불러오지 못했습니다. 아래 표에 직접 입력해 비교할 수 있습니다.";
+    });
+
+  function renderSearchResults(q){
+    var s = String(q || "").trim().toLowerCase();
+    if (!s){ resultsEl.innerHTML = ""; return; }
+    if (!BRANDS.length){ resultsEl.innerHTML = '<div class="sstatus">데이터를 불러오는 중이거나 사용할 수 없습니다.</div>'; return; }
+    var hits = [];
+    for (var i = 0; i < BRANDS.length; i++){
+      var b = BRANDS[i];
+      if (b[0].toLowerCase().indexOf(s) !== -1 || b[1].toLowerCase().indexOf(s) !== -1){
+        hits.push(i);
+        if (hits.length >= 20) break;
+      }
+    }
+    if (!hits.length){
+      resultsEl.innerHTML = '<div class="sstatus">일치하는 브랜드가 없습니다. 띄어쓰기 없이 일부만 검색해 보세요.</div>';
+      return;
+    }
+    var html = "";
+    hits.forEach(function(idx){
+      var b = BRANDS[idx];
+      var meta = b[1] + " · " + b[2] + "/" + b[3] + " · 가맹 " + b[4].toLocaleString("ko-KR") + " / 교육 " + b[5].toLocaleString("ko-KR") + " / 보증 " + b[6].toLocaleString("ko-KR") + " / 기타(인테리어 포함) " + b[7].toLocaleString("ko-KR") + " / 합계 " + b[8].toLocaleString("ko-KR") + "만 원";
+      html += '<div class="sitem"><div class="sinfo"><b>' + escapeHtml(b[0]) + '</b><small>' + escapeHtml(meta) + '</small></div>'
+            + '<div class="sacts">'
+            + '<button type="button" class="sbtn" data-idx="' + idx + '" data-slot="0">A에 적용</button>'
+            + '<button type="button" class="sbtn" data-idx="' + idx + '" data-slot="1">B에 적용</button>'
+            + '<button type="button" class="sbtn" data-idx="' + idx + '" data-slot="2">C에 적용</button>'
+            + '</div></div>';
+    });
+    resultsEl.innerHTML = html;
+  }
+
+  function applyBrand(idx, slot){
+    var b = BRANDS[idx];
+    if (!b) return;
+    if (slot === 2 && !useC){
+      useC = true;
+      document.getElementById("useC").checked = true;
+      showC();
+    }
+    data[slot].name = b[0];
+    data[slot].fee = b[4];
+    data[slot].edu = b[5];
+    data[slot].dep = b[6];
+    data[slot].intPy = 0;
+    data[slot].equip = b[7];
+    document.getElementById("name" + slot).value = b[0];
+    var inputs = document.querySelectorAll('#tbody input[data-b="' + slot + '"]');
+    for (var i = 0; i < inputs.length; i++){
+      var k = inputs[i].getAttribute("data-k");
+      if (k === "fee" || k === "edu" || k === "dep" || k === "intPy" || k === "equip"){
+        inputs[i].value = data[slot][k];
+      }
+    }
+    render();
+    var slotName = "ABC".charAt(slot);
+    noticeEl.textContent = "브랜드 " + slotName + "에 '" + b[0] + "' (" + BRAND_YR + "년 공정위 합계 " + b[8].toLocaleString("ko-KR") + "만 원) 값을 적용했습니다. 인테리어 평당 단가는 이중 합산 방지를 위해 0으로 설정했고, 점포 임차보증금·권리금·초기 운영자금·월세·인건비·예상 월매출은 실제 조건으로 바꿔 보세요.";
+  }
+
+  searchEl.addEventListener("input", function(){ renderSearchResults(this.value); });
+  document.getElementById("quickChips").addEventListener("click", function(e){
+    var q = e.target.getAttribute("data-q");
+    if (!q) return;
+    searchEl.value = q;
+    renderSearchResults(q);
+  });
+  resultsEl.addEventListener("click", function(e){
+    var idx = e.target.getAttribute("data-idx");
+    var slot = e.target.getAttribute("data-slot");
+    if (idx === null || slot === null) return;
+    applyBrand(+idx, +slot);
+  });
 </script>
 </body>
 </html>
