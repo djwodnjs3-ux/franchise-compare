@@ -315,7 +315,8 @@
     .then(function(j){
       BRANDS = j.data || [];
       BRAND_YR = j.yr || "2025";
-      statusEl.textContent = "출처: 공정거래위원회 가맹정보 브랜드별 창업 금액 현황 (" + BRAND_YR + "년 기준, " + BRANDS.length.toLocaleString("ko-KR") + "개 브랜드, 공공데이터포털)";
+      var ic = j.interior_count || 0;
+      statusEl.textContent = "출처: 공정거래위원회 가맹정보 4종 API (" + BRAND_YR + "년 기준, " + BRANDS.length.toLocaleString("ko-KR") + "개 브랜드 · 평균매출 전체 · 인테리어 분리 상위 " + ic + "개)";
     })
     .catch(function(){
       statusEl.textContent = "브랜드 데이터를 불러오지 못했습니다. 아래 표에 직접 입력해 비교할 수 있습니다.";
@@ -340,7 +341,10 @@
     var html = "";
     hits.forEach(function(idx){
       var b = BRANDS[idx];
-      var meta = b[1] + " · " + b[2] + "/" + b[3] + " · 가맹 " + b[4].toLocaleString("ko-KR") + " / 교육 " + b[5].toLocaleString("ko-KR") + " / 보증 " + b[6].toLocaleString("ko-KR") + " / 기타(인테리어 포함) " + b[7].toLocaleString("ko-KR") + " / 합계 " + b[8].toLocaleString("ko-KR") + "만 원";
+      var fc = b[9] ? " · " + b[9].toLocaleString("ko-KR") + "개점" : "";
+      var ms = b[10] ? " · 월평균 " + b[10].toLocaleString("ko-KR") + "만" : "";
+      var intr = (b[11] > 0 && b[12] > 0) ? " · 인테리어 " + b[12] + "평×" + b[11].toLocaleString("ko-KR") + "만" : "";
+      var meta = b[1] + " · " + b[2] + "/" + b[3] + fc + ms + intr + " · 합계 " + b[8].toLocaleString("ko-KR") + "만 원";
       html += '<div class="sitem"><div class="sinfo"><b>' + escapeHtml(b[0]) + '</b><small>' + escapeHtml(meta) + '</small></div>'
             + '<div class="sacts">'
             + '<button type="button" class="sbtn" data-idx="' + idx + '" data-slot="0">A에 적용</button>'
@@ -359,23 +363,37 @@
       document.getElementById("useC").checked = true;
       showC();
     }
+    var hasInt = (b[11] > 0 && b[12] > 0);
     data[slot].name = b[0];
     data[slot].fee = b[4];
     data[slot].edu = b[5];
     data[slot].dep = b[6];
-    data[slot].intPy = 0;
-    data[slot].equip = b[7];
+    if (hasInt){
+      data[slot].area = b[12];
+      data[slot].intPy = b[11];
+      data[slot].equip = Math.max(0, b[7] - (b[11] * b[12]));
+    } else {
+      data[slot].intPy = 0;
+      data[slot].equip = b[7];
+    }
+    if (b[10] > 0){
+      data[slot].sales = b[10];
+    }
     document.getElementById("name" + slot).value = b[0];
     var inputs = document.querySelectorAll('#tbody input[data-b="' + slot + '"]');
     for (var i = 0; i < inputs.length; i++){
       var k = inputs[i].getAttribute("data-k");
-      if (k === "fee" || k === "edu" || k === "dep" || k === "intPy" || k === "equip"){
+      if (k === "fee" || k === "edu" || k === "dep" || k === "area" || k === "intPy" || k === "equip" || k === "sales"){
         inputs[i].value = data[slot][k];
       }
     }
     render();
     var slotName = "ABC".charAt(slot);
-    noticeEl.textContent = "브랜드 " + slotName + "에 '" + b[0] + "' (" + BRAND_YR + "년 공정위 합계 " + b[8].toLocaleString("ko-KR") + "만 원) 값을 적용했습니다. 인테리어 평당 단가는 이중 합산 방지를 위해 0으로 설정했고, 점포 임차보증금·권리금·초기 운영자금·월세·인건비·예상 월매출은 실제 조건으로 바꿔 보세요.";
+    var detail = hasInt
+      ? ("인테리어(" + b[12] + "평 × 평당 " + b[11].toLocaleString("ko-KR") + "만) 분리 + 설비·기타 " + data[slot].equip.toLocaleString("ko-KR") + "만")
+      : ("기타 통합액 " + b[7].toLocaleString("ko-KR") + "만(인테리어 평당 0)");
+    var salesTxt = b[10] > 0 ? (", 평균 월매출 " + b[10].toLocaleString("ko-KR") + "만") : "";
+    noticeEl.textContent = "브랜드 " + slotName + "에 '" + b[0] + "' (" + BRAND_YR + "년 공정위: " + detail + salesTxt + ") 값을 적용했습니다. 점포 임차보증금·권리금·초기 운영자금·월세·인건비는 실제 조건으로 바꿔 보세요.";
   }
 
   searchEl.addEventListener("input", function(){ renderSearchResults(this.value); });
